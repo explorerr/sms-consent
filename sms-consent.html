@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMS Communication Consent — 9 Hillside Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --paper: #f7f4ee;
+    --accent: #8b4513;
+    --rule: #c8bfa8;
+    --soft: #6b6558;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Subtle paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(0,0,0,0.018) 28px, rgba(0,0,0,0.018) 29px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 48px 96px;
+  }
+
+  /* Header */
+  .masthead {
+    text-align: center;
+    padding-bottom: 40px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 48px;
+  }
+
+  .masthead-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 16px;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .masthead .address {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--soft);
+    text-transform: uppercase;
+  }
+
+  .rule-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0;
+  }
+  .rule-ornament::before,
+  .rule-ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .rule-ornament span {
+    font-size: 18px;
+    color: var(--accent);
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section p {
+    font-size: 15.5px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  /* Opt-in box */
+  .optin-box {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    padding: 24px 28px;
+    margin: 28px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .optin-box .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .optin-box .step:last-child { margin-bottom: 0; }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .step-text strong {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* Sample message bubble */
+  .msg-bubble {
+    background: #e8f4e8;
+    border: 1px solid #b8d8b8;
+    border-radius: 0 12px 12px 12px;
+    padding: 14px 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #1a3320;
+    margin: 16px 0;
+    position: relative;
+  }
+  .msg-bubble::before {
+    content: 'SMS';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    background: #b8d8b8;
+    color: #1a3320;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  /* Compliance grid */
+  .compliance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .compliance-item {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    border-radius: 4px;
+  }
+
+  .compliance-item .ci-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 6px;
+  }
+
+  .compliance-item .ci-value {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+
+  .footer .last-updated {
+    font-size: 11px;
+    color: var(--rule);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 560px) {
+    .page { padding: 48px 24px 72px; }
+    .compliance-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="masthead-label">Residential Rental Property</div>
+    <h1>SMS Communication<br>Consent & Policy</h1>
+    <div class="address">9 Hillside Place · Chappaqua, NY · Landlord: Rui Zhang &amp; Ryan McGrath</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">About This Program</div>
+    <p>As your landlord, we may send you SMS text messages regarding your tenancy at 9 Hillside Place, Chappaqua, NY. These messages are strictly limited to matters related to your rental, including rent reminders, maintenance updates, lease notices, and emergency alerts.</p>
+    <p>Your participation in this SMS program is entirely voluntary and is not a condition of your tenancy.</p>
+  </div>
+
+  <div class="rule-ornament"><span>✦</span></div>
+
+  <div class="section">
+    <div class="section-title">How to Opt In</div>
+    <p>We use a two-step SMS opt-in process to ensure your consent is clear and voluntary:</p>
+
+    <div class="optin-box">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">You will receive an <strong>opt-in invitation</strong> from your landlord before any other SMS messages are sent. This message explains what you are consenting to.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">To give your consent, simply <strong>reply YES</strong> to the invitation. No messages will be sent until you have replied YES.</div>
+      </div>
+    </div>
+
+    <p>Example of the opt-in invitation you will receive:</p>
+    <div class="msg-bubble">
+      Hi [Tenant Name], this is [Landlord Name], your landlord at 9 Hillside Pl, Chappaqua. Reply YES to receive SMS updates about rent, maintenance, and lease notices. Reply STOP to opt out. Msg &amp; Data rates may apply.
+    </div>
+  </div>
+
+  <div class="rule-ornament"><span>✦</span></div>
+
+  <div class="section">
+    <div class="section-title">How to Opt Out</div>
+    <p>You may withdraw your consent at any time by replying <strong>STOP</strong> to any message from us. You will receive a confirmation that you have been unsubscribed and no further messages will be sent.</p>
+    <p>To re-subscribe at any time, reply <strong>START</strong> or contact your landlord directly.</p>
+    <p>For assistance, reply <strong>HELP</strong> to any message or contact your landlord directly.</p>
+  </div>
+
+  <div class="rule-ornament"><span>✦</span></div>
+
+  <div class="section">
+    <div class="section-title">Program Details</div>
+    <div class="compliance-grid">
+      <div class="compliance-item">
+        <div class="ci-label">Message Frequency</div>
+        <div class="ci-value">Varies based on tenancy needs</div>
+      </div>
+      <div class="compliance-item">
+        <div class="ci-label">Message &amp; Data Rates</div>
+        <div class="ci-value">Standard rates may apply</div>
+      </div>
+      <div class="compliance-item">
+        <div class="ci-label">Opt-Out Keyword</div>
+        <div class="ci-value">Reply STOP to unsubscribe</div>
+      </div>
+      <div class="compliance-item">
+        <div class="ci-label">Help Keyword</div>
+        <div class="ci-value">Reply HELP for assistance</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-ornament"><span>✦</span></div>
+
+  <div class="section">
+    <div class="section-title">Privacy</div>
+    <p>We will never sell, share, or disclose your mobile phone number or any personal information to third parties. Your contact information is used solely for communications directly related to your tenancy at 9 Hillside Place, Chappaqua, NY.</p>
+    <p>For any privacy concerns, please contact your landlord directly.</p>
+  </div>
+
+  <div class="footer">
+    <p>This SMS program is operated by Rui Zhang &amp; Ryan McGrath, landlords at 9 Hillside Place, Chappaqua, NY.</p>
+    <p>For questions, contact your landlord directly.</p>
+    <p class="last-updated">Last updated: May 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
